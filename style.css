@@ -1,0 +1,373 @@
+/* 1. Importar tipografías de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Great+Vibes&display=swap');
+
+/* 2. Variables de color */
+:root {
+    --verde-bandera: #006847; 
+    --verde-claro: #4CAF50;   
+    --crema-solido: #FFF8E7;  
+    --crema-translucido: rgba(255, 248, 231, 0.75); 
+}
+
+/* 3. Estilos generales */
+body {
+    background-image: url('fondo.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: var(--crema-solido); 
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--verde-claro); 
+    
+    /* Configuración clave para el SCROLL y la responsividad */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Evita que se corte la parte superior en celulares */
+    min-height: 100vh; 
+}
+
+/* 4. Pantalla de Bienvenida y Sobre 3D */
+#pantalla-bienvenida {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100vh;
+    background-color: var(--verde-bandera); 
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease;
+    perspective: 1200px; 
+}
+
+.texto-instruccion {
+    color: var(--crema-solido);
+    margin-top: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    animation: latido 2s infinite; 
+}
+
+@keyframes latido {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Geometría del Sobre */
+.sobre-wrapper { position: relative; width: 320px; height: 220px; }
+
+.sobre {
+    position: absolute; width: 100%; height: 100%;
+    background-color: #E6DBC3; 
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.sobre-frente {
+    position: absolute; bottom: 0; width: 0; height: 0;
+    border-left: 160px solid var(--crema-solido);
+    border-right: 160px solid var(--crema-solido);
+    border-bottom: 110px solid #F7EFE0; 
+    border-top: 110px solid transparent;
+    z-index: 3;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.sobre-solapa {
+    position: absolute; top: 0; left: 0; width: 0; height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 130px solid var(--crema-solido);
+    transform-origin: top; 
+    transition: transform 0.8s ease-in-out; 
+    z-index: 4;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.15)); 
+}
+
+.sobre-solapa.abierta {
+    transform: rotateX(180deg);
+    z-index: 1; 
+}
+
+/* El Sello de Cera */
+.sello {
+    position: absolute; top: 115px; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 65px; height: 65px;
+    background-color: var(--verde-bandera);
+    border: 3px solid #D4AF37; 
+    border-radius: 50%;
+    z-index: 5; cursor: pointer; display: flex;
+    justify-content: center; align-items: center;
+    color: var(--crema-solido); font-family: 'Great Vibes', cursive;
+    font-size: 1.5em; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.sello:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    background-color: #004d34;
+}
+
+.sello.oculto {
+    opacity: 0; pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+}
+
+/* 5. Contenedor Principal y Tarjetas */
+#contenedor-principal {
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    gap: 20px; /* Crea un espacio uniforme entre todas las tarjetas */
+    padding: 40px 15px; /* Espacio arriba, abajo y a los lados */
+    display: none; 
+    width: 100%; 
+    max-width: 600px; /* Límite para que se vea elegante en Laptops */
+    position: relative;
+    z-index: 10; 
+    box-sizing: border-box;
+}
+
+.tarjeta-glass {
+    background: var(--crema-translucido); 
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-radius: 20px; 
+    padding: 30px 20px; 
+    width: 100%; 
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-sizing: border-box;
+}
+
+h1 { font-family: 'Great Vibes', cursive; font-size: 4.5em; color: var(--verde-bandera); margin: 5px 0; font-weight: normal; }
+h2 { font-size: 1.1em; color: var(--verde-bandera); letter-spacing: 2px; margin-bottom: 0; }
+h3 { color: var(--verde-bandera); font-family: 'Great Vibes', cursive; font-size: 2.5em; margin-bottom: 10px; font-weight: normal; }
+
+/* Textos normales (Párrafos) en color negro */
+p { 
+    color: #000000; 
+    font-weight: 600; 
+    line-height: 1.5;
+}
+
+/* 6. Reloj Adaptable */
+.contenedor-reloj { 
+    display: flex; 
+    justify-content: center; 
+    gap: 10px; 
+    margin-top: 20px; 
+    flex-wrap: wrap; /* Si la pantalla es muy pequeña, los cuadros se acomodan abajo solos */
+}
+.tiempo-box {
+    background: var(--crema-translucido); 
+    border-radius: 10px; 
+    padding: 10px; 
+    min-width: 65px;
+    flex: 1 1 auto; /* Se adaptan al ancho disponible */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.numero { font-size: 2.2em; font-weight: 600; color: var(--verde-bandera); display: block; line-height: 1; }
+.label { font-size: 0.8em; color: var(--verde-claro); text-transform: uppercase; font-weight: 600; }
+
+/* 7. Lluvia de Brillos */
+#tsparticles {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1; 
+    opacity: 0; transition: opacity 1s ease;
+    pointer-events: none; 
+}
+
+/* 8. Estilos para las Nuevas Tarjetas */
+.itinerario-card { margin-bottom: 15px; }
+.logistica-grid { display: flex; gap: 15px; justify-content: space-around; flex-wrap: wrap; }
+.logistica-item { flex: 1 1 45%; min-width: 120px; }
+.titulo-log { font-weight: 600; text-transform: uppercase; font-size: 0.8em; color: var(--verde-bandera); }
+
+/* --- ESTILOS PARA LA PORTADA CON FOTO --- */
+.tarjeta-glass.fusion-portada {
+    padding: 30px 10px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.marco-foto-placeholder {
+    width: 90%; 
+    max-width: 300px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15); 
+    border-radius: 12px; 
+    overflow: hidden; 
+    background-color: transparent;
+    border: 4px solid var(--verde-bandera); 
+}
+
+.portada-texto h1 {
+    font-size: 3.5em; 
+    color: var(--verde-bandera);
+    margin: 10px 0;
+}
+
+.portada-texto h2 {
+    font-size: 1.1em;
+    color: var(--verde-bandera);
+    letter-spacing: 2px;
+    margin-bottom: 0;
+}
+
+.fusion-portada .contenedor-reloj {
+    margin-top: 15px; 
+}
+
+/* Animación para que las rosas floten suavemente */
+@keyframes flotar-suave {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); } /* Sube 10 píxeles */
+    100% { transform: translateY(0px); } /* Regresa a su lugar */
+}
+
+/* Textos normales (Párrafos) en letra cursiva elegante para todos los recuadros */
+.tarjeta-glass p { 
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8em; /* Hacemos la letra un poco más grande porque la cursiva suele verse más pequeña */
+    color: #000000; /* Color negro sólido para máxima lectura */
+    font-weight: normal; 
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+/* Ajuste específico para los subtítulos pequeños de la sección Detalles */
+.titulo-log { 
+    font-size: 1.2em; /* Los hacemos un poco más grandes para que destaquen */
+    color: var(--verde-bandera); /* Mantenemos estos en verde para hacer contraste */
+}
+
+/* 9. Calendario Visual */
+.calendario-wrapper {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.4); /* Un fondo un poco más blanquito para que resalte */
+    border-radius: 15px;
+    padding: 15px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.mes-calendario {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2em;
+    color: var(--verde-bandera);
+    margin: 0 0 10px 0;
+    text-align: center;
+    font-weight: normal;
+}
+
+.calendario-cuadricula {
+    font-family: 'Montserrat', sans-serif; /* Usamos letra normal para los números para que sean legibles */
+    font-size: 0.85em;
+    color: #000000;
+}
+
+.dias-semana, .dias-numeros {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+.dias-semana span {
+    font-weight: 600;
+    color: var(--verde-bandera);
+    margin-bottom: 8px;
+}
+
+.dias-numeros span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 / 1; /* Hace que el espacio de cada número sea un cuadrado perfecto */
+    border-radius: 50%;
+    font-weight: 600;
+}
+
+.dia-marcado {
+    background-color: var(--verde-bandera);
+    color: var(--crema-solido) !important;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 104, 71, 0.4); /* Una pequeña sombra verde */
+    transform: scale(1.1); /* Lo hace un poquitito más grande que los demás */
+}
+
+
+/* 1. Asegúrate de que el contenedor del calendario tenga posición relativa */
+.calendario-wrapper {
+    position: relative;
+    /* Los estilos que ya tienes (padding, border-radius, border, etc.) */
+    overflow: hidden; /* Importante para que la imagen no se salga de las esquinas redondeadas */
+    background: transparent; /* Asegúrate de que no tenga un fondo sólido */
+}
+
+/* 2. Crear la capa de fondo transparente para la imagen */
+.calendario-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Reemplaza 'tiana-naveen-background.png' con el nombre real de tu archivo de imagen */
+    background-image: url('tiana-naveen-background.png'); 
+    background-size: cover; /* La imagen cubrirá todo el espacio */
+    background-position: center; /* Centrar la imagen */
+    
+    /* CONTROL DE TRANSPARENCIA: 
+       0.15 es 15% de opacidad. Ajusta este número entre 0.05 y 0.25 para lograr el efecto sutil. 
+    */
+    opacity: 0.70; 
+    
+    z-index: -1; /* Coloca la imagen DETRÁS de los números y texto */
+    
+    /* Opcional: añade un tinte cálido para que se integre mejor con el diseño */
+    filter: sepia(30%) saturate(120%) brightness(105%); 
+}
+
+/* 3. Asegurar la legibilidad de los números */
+.dias-numeros span, 
+.dias-semana span {
+    position: relative; /* Asegura que queden sobre la imagen */
+    z-index: 1;
+    font-weight: 600; /* Hace los números más nítidos sobre el fondo */
+}
+
+/* --- ESTILO PARA EL BOTÓN DE WHATSAPP --- */
+.boton-whatsapp {
+    display: inline-block; /* Permite darle forma de botón */
+    background-color: var(--verde-bandera); /* El color principal de tu evento */
+    color: var(--crema-solido) !important; /* Letra color crema para contrastar */
+    text-decoration: none; /* Le quita la línea de subrayado al enlace */
+    padding: 15px 30px; /* Espacio interno para que se vea gordito y fácil de tocar */
+    border-radius: 25px; /* Bordes bien redondeados */
+    font-family: 'Montserrat', sans-serif; /* Letra legible y moderna */
+    font-weight: 600;
+    font-size: 1em;
+    margin-top: 15px; /* Separación del texto de arriba */
+    box-shadow: 0 4px 10px rgba(0, 104, 71, 0.3); /* Sombra elegante */
+    transition: transform 0.3s ease, background-color 0.3s ease; /* Efecto suave al tocarlo */
+}
+
+/* Efecto cuando pasan el dedo o el mouse por encima del botón */
+.boton-whatsapp:hover {
+    transform: scale(1.05); /* Se hace ligeramente más grande */
+    background-color: #004d34; /* Un verde un poco más oscuro */
+}

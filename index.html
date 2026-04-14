@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+</head>
+<body>
+
+    <div id="tsparticles"></div>
+
+    <div id="pantalla-bienvenida">
+        
+        <div class="sobre-wrapper">
+            <div class="sobre" id="mi-sobre">
+                <div class="sobre-espalda"></div>
+                <div class="sobre-frente"></div>
+                <div class="sobre-solapa" id="solapa"></div>
+                
+                <div class="sello" id="sello-boton" onclick="abrirInvitacion()">
+                    <span>Abrir</span>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="texto-instruccion">Toca el sello para abrir</h2>
+    </div>
+
+    <audio id="miAudio" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="contenedor-principal">
+        
+        <section id="portada" class="tarjeta-glass fusion-portada">
+            
+            <div class="marco-foto-wrapper">
+                <div class="marco-foto-placeholder">
+                    <img src="mifoto.jpg" style="width: 100%; height: auto; display: block;">
+                </div>
+            </div>
+
+            <div class="portada-texto">
+                <h2>- MIS XV AÑOS -</h2>
+                <h1>Alison Sandoval X.</h1> 
+            </div>
+
+            
+            
+        </section>
+
+        <section id="mensaje" class="tarjeta-glass">
+            <p>Hoy hace quince años mis padres daban gracias a Dios por mí.</p>
+            <p>Hoy doy gracias a Dios por ellos, por cuidarme, tenerme paciencia y aconsejarme.</p>
+            <p>Doy gracias también a toda mi familia por hacer más especial este día.</p>
+            <p>A todos mis amigos por enseñarme el valor de una verdadera amistad.</p>         
+            <p>Gracias por acompañarme, que Dios te bendiga.</p> </section>
+
+        <section id="padres-padrinos" class="tarjeta-glass">
+            <h3>Mis Padres</h3>
+            <p style="margin-bottom: 30px;">
+                Patricia del Rocio Xicotencatl Muñoz<br>
+                Nolbert Antonio Sandoval Ayar
+            </p>
+
+            <h3>Mis Padrinos</h3>
+            <p>
+                Salmy Massiel Matos Tun<br>
+                Héctor García Candelario
+            </p>
+            <h3>¡Te invitamos a celebrar este día tan especial!</h3> </section>
+
+       <section id="fecha" class="tarjeta-glass">
+            <h3>Fecha del evento</h3>
+            <p>25 de Julio de 2026</p>
+
+            <div class="calendario-wrapper">
+                <h4 class="mes-calendario">Julio</h4>
+                <div class="calendario-cuadricula">
+                    <div class="dias-semana">
+                        <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
+                    </div>
+                    <div class="dias-numeros">
+                        <span></span><span></span><span></span>
+                        <span>1</span><span>2</span><span>3</span><span>4</span>
+                        <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+                        <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+                        <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span class="dia-marcado">25</span>
+                        <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="timer" class="contenedor-reloj">
+                <div class="tiempo-box">
+                    <span class="numero">30</span>
+                    <span class="label">Días</span>
+                </div>
+                <div class="tiempo-box">
+                    <span class="numero">23</span>
+                    <span class="label">Horas</span>
+                </div>
+                <div class="tiempo-box">
+                    <span class="numero">58</span>
+                    <span class="label">Minutos</span>
+                </div>
+                <div class="tiempo-box">
+                    <span class="numero">00</span>
+                    <span class="label">Segs</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="itinerario" class="tarjeta-glass">
+            <h3>Ceremonia Religiosa</h3>
+            <p><strong>Seminario Oblatos</strong></p>
+            <p>14:15 hrs</p>
+            <p>Calle Oblatos #1 Col. Sta Margarita</p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d763.1653652406844!2d-98.11762536491308!3d19.049895274257047!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cfea88d0142d43%3A0x849c66075c6af6b!2sCentro%20Juvenil%20Jos%C3%A9%20Gerard%2C%20OMI!5e0!3m2!1ses-419!2smx!4v1775678240434!5m2!1ses-419!2smx" width="100%" height="250" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+
+        <section id="ubicacion" class="tarjeta-glass">
+            <h3>Recepción</h3>
+            <p><strong>Salón Social "Los Angeles"</strong> </p>
+            <p>16:00 hrs</p>
+            <p>Av. Manuel Alonso Mena #9 Col. Arboledas de Amalucan</p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d471.4239261645572!2d-98.12264327308259!3d19.04652102909469!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cfebb170fbcb6b%3A0xb6bbe56a4518d120!2sRecepciones%20Los%20Angeles!5e0!3m2!1ses-419!2smx!4v1775159737841!5m2!1ses-419!2smx" width="100%" height="250" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+        </section>
+        
+        
+        
+        <section id="regaliux" class="tarjeta-glass">
+            <h3>¿Qué regalo me pueden obsequiar?</h3>
+            <p>Tu presencia es mi mejor obsequio</p>
+            <p>Si gustas complementar tu cariño con un detalle, agradeceré una:</p>
+            <p>Lluvia de sobres con dinero o un presente de tu elección</p>
+           
+            
+        </section>
+        <section id="confirmacion" class="tarjeta-glass">
+            <h3>Confirmar Asistencia</h3>
+            <p>Favor de Confirmar antes del 30 de Junio del 2026</p>
+            
+            <a href="https://wa.me/522227928620?text=Confirmo%20mi%20Asistencia%20Janina%2C%20ah%C3%AD%20estaremos%20para%20festejar%20tus%20XV%20a%C3%B1os%2C%20%C2%A1Muchas%20Felicidades!" target="_blank" class="boton-whatsapp">
+                Confirmar Asistencia
+            </a>
+        </section>
+
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
